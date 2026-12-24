@@ -1827,12 +1827,9 @@ def run(
         tsegments = np.asarray([tstop])
 
     for tstop_i in tsegments:
-        if (h.t + env.dt) > env.tstop:
+        if (h.t + env.dt) > tstop:
             break
-        elif tstop_i < env.tstop:
-            h.tstop = tstop_i
-        else:
-            h.tstop = env.tstop
+        h.tstop = min(float(tstop_i), tstop)
         if rank == 0:
             logger.info(f"*** Running simulation up to {h.tstop:.2f} ms")
         env.pc.timeout(env.nrn_timeout)
@@ -1859,7 +1856,9 @@ def run(
                 )
             env.last_checkpoint = h.t
         if env.simtime is not None:
-            env.tstop = env.simtime.tstop
+            # SimTimeEvent lowers its tstop when the wall time is running out.
+            # env.tstop stays the per-trial duration that spikeout/recsout use.
+            tstop = min(tstop, env.simtime.tstop)
     if output_syn_spike_count:
         for pop_name in sorted(env.biophys_cells.keys()):
             presyn_names = sorted(env.projection_dict[pop_name])

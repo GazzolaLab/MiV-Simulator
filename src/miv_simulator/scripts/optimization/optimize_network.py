@@ -34,13 +34,13 @@ from miv_simulator.optimize_network import optimize_network
     "--surrogate-custom-training",
     type=str,
     default=None,
-    help="dotted path of a dmosopt custom surrogate training function"
+    help="dotted path of a dmosopt custom surrogate training function",
 )
 @click.option(
     "--surrogate-custom-training-kwargs",
     type=str,
     default=None,
-    help="JSON object of keyword arguments for the custom training function"
+    help="JSON object of keyword arguments for the custom training function",
 )
 @click.option("--population-size", type=int, default=100)
 @click.option("--num-generations", type=int, default=200)
